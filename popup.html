@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activity Check-in Reminder</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="hero-kicker">Streak Keeper</p>
+        <div class="hero-row">
+          <div>
+            <h1>打卡提醒</h1>
+            <p class="hero-copy">收藏常用活动页面，把打卡时间挂在眼前，避免无声断签。</p>
+          </div>
+          <div class="hero-clock">
+            <span id="todayDate">--</span>
+            <strong id="todayTime">--:--</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel panel-accent">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">快速收藏</p>
+            <h2>收藏当前页面</h2>
+          </div>
+          <button id="refreshTab" class="ghost-button" type="button">刷新</button>
+        </div>
+
+        <div class="current-page">
+          <h3 id="currentTitle">正在读取当前标签页...</h3>
+          <p id="currentUrl">--</p>
+        </div>
+
+        <form id="captureForm" class="capture-form">
+          <input id="activityTitle" name="activityTitle" type="hidden" required>
+          <div class="quick-save-row">
+            <label>
+              <span>提醒时间</span>
+              <input id="remindTime" name="remindTime" type="time" value="09:00" required>
+            </label>
+            <label>
+              <span>重复间隔</span>
+              <select id="nagIntervalMinutes" name="nagIntervalMinutes">
+                <option value="10">每 10 分钟</option>
+                <option value="20">每 20 分钟</option>
+                <option value="30" selected>每 30 分钟</option>
+                <option value="60">每 1 小时</option>
+                <option value="120">每 2 小时</option>
+              </select>
+            </label>
+            <button id="saveActivity" type="submit">加入提醒</button>
+            <button id="promptNow" type="button" class="ghost-button">测试</button>
+          </div>
+
+          <fieldset class="day-picker">
+            <legend>重复日期</legend>
+            <label><input type="checkbox" value="1"><span>一</span></label>
+            <label><input type="checkbox" value="2"><span>二</span></label>
+            <label><input type="checkbox" value="3"><span>三</span></label>
+            <label><input type="checkbox" value="4"><span>四</span></label>
+            <label><input type="checkbox" value="5"><span>五</span></label>
+            <label><input type="checkbox" value="6"><span>六</span></label>
+            <label><input type="checkbox" value="0"><span>日</span></label>
+            <p class="field-hint">全部不勾选表示每天提醒。</p>
+          </fieldset>
+
+          <p id="formStatus" class="status"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">提醒队列</p>
+            <h2>打卡提醒列表</h2>
+          </div>
+          <div class="title-tools">
+            <span id="activityCount" class="counter">0</span>
+            <button id="exportBackup" class="ghost-button compact-button" type="button">导出</button>
+            <button id="importBackup" class="ghost-button compact-button" type="button">导入</button>
+            <input id="backupFileInput" type="file" accept="application/json" hidden>
+          </div>
+        </div>
+        <div id="activityList" class="activity-list">
+          <p class="empty-state">还没有活动，先把当前活动页收进提醒列表。</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="activityCardTemplate">
+      <article class="activity-card">
+        <div class="activity-row">
+          <div class="row-primary">
+            <strong class="row-title">--</strong>
+            <p class="row-url">--</p>
+          </div>
+          <div class="row-actions">
+            <button class="row-action card-open" type="button">打开</button>
+            <button class="row-action card-done" type="button">打卡</button>
+            <button class="row-action card-skip" type="button">跳过</button>
+            <button class="row-action card-delete danger" type="button">删除</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
