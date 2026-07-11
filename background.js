@@ -411,12 +411,12 @@ async function createNotification(activity) {
     type: "basic",
     iconUrl: chrome.runtime.getURL("icons/bell.svg"),
     title: activity.title,
-    message: `Check in now. Scheduled for ${activity.remindTime} and still pending today.`,
+    message: `计划 ${activity.remindTime} 打卡，今天还没有处理。`,
     priority: 2,
     requireInteraction: true,
     buttons: [
-      { title: "Done today" },
-      { title: "Skip today" }
+      { title: "今日已打卡" },
+      { title: "今日跳过" }
     ]
   });
 }

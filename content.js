@@ -20,12 +20,12 @@ function ensureShell() {
     <style>
       #activity-checkin-reminder-shell {
         position: fixed;
-        right: 14px;
-        bottom: 14px;
+        right: 16px;
+        bottom: 16px;
         z-index: 2147483647;
-        width: min(340px, calc(100vw - 24px));
-        color: #f8f3e7;
-        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        width: min(360px, calc(100vw - 24px));
+        color: #1d2220;
+        font-family: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
         pointer-events: none;
       }
 
@@ -34,16 +34,17 @@ function ensureShell() {
       }
 
       #activity-checkin-reminder-shell .acr-card {
-        max-height: min(420px, calc(100vh - 32px));
+        max-height: min(430px, calc(100vh - 32px));
         display: grid;
         grid-template-rows: auto minmax(0, 1fr) auto;
-        background: rgba(17, 22, 30, 0.96);
-        border: 1px solid rgba(255, 226, 175, 0.2);
-        border-radius: 12px;
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
-        backdrop-filter: blur(12px);
-        pointer-events: auto;
+        border: 1px solid #d7d0bf;
+        border-radius: 8px;
+        background:
+          linear-gradient(90deg, rgba(104, 200, 216, 0.13), transparent 42%),
+          #f3efe3;
+        box-shadow: 0 18px 48px rgba(5, 8, 7, 0.24);
         overflow: hidden;
+        pointer-events: auto;
         animation: acr-rise 160ms ease-out;
       }
 
@@ -52,45 +53,77 @@ function ensureShell() {
         align-items: center;
         justify-content: space-between;
         gap: 10px;
+        min-height: 52px;
         padding: 10px 12px;
-        border-bottom: 1px solid rgba(255, 226, 175, 0.1);
+        border-bottom: 1px solid rgba(36, 41, 39, 0.14);
+        background: #242927;
+        color: #fffaf0;
+      }
+
+      #activity-checkin-reminder-shell .acr-title-wrap {
+        min-width: 0;
+      }
+
+      #activity-checkin-reminder-shell .acr-kicker {
+        display: block;
+        margin: 0 0 3px;
+        color: rgba(255, 250, 240, 0.66);
+        font-size: 11px;
+        line-height: 1;
       }
 
       #activity-checkin-reminder-shell .acr-title {
         margin: 0;
-        font-size: 14px;
+        font-size: 15px;
         line-height: 1.2;
+        font-weight: 800;
       }
 
       #activity-checkin-reminder-shell .acr-close {
-        width: 24px;
-        height: 24px;
-        border: 0;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #f8f3e7;
+        width: 28px;
+        height: 28px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid rgba(255, 250, 240, 0.18);
+        border-radius: 6px;
+        background: rgba(255, 250, 240, 0.08);
+        color: #fffaf0;
         cursor: pointer;
-        font-size: 16px;
+        font: inherit;
+        font-size: 18px;
         line-height: 1;
       }
 
       #activity-checkin-reminder-shell .acr-list {
         display: grid;
-        gap: 6px;
-        padding: 8px;
+        gap: 8px;
+        padding: 10px;
         overflow-y: auto;
       }
 
       #activity-checkin-reminder-shell .acr-item {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 6px;
+        gap: 8px;
+        padding: 9px;
+        border: 1px solid rgba(36, 41, 39, 0.14);
+        border-left: 5px solid #d9a441;
+        border-radius: 8px;
+        background: #fffaf0;
+      }
+
+      #activity-checkin-reminder-shell .acr-item-head {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 9px minmax(0, 1fr) auto;
+        gap: 8px;
         align-items: center;
-        min-height: 44px;
-        padding: 7px;
-        border: 1px solid rgba(255, 226, 175, 0.12);
-        background: rgba(255, 255, 255, 0.045);
-        border-radius: 10px;
+      }
+
+      #activity-checkin-reminder-shell .acr-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 99px;
+        background: #d9a441;
       }
 
       #activity-checkin-reminder-shell .acr-item-title {
@@ -100,52 +133,62 @@ function ensureShell() {
         white-space: nowrap;
         font-size: 13px;
         line-height: 1.25;
+        font-weight: 800;
       }
 
       #activity-checkin-reminder-shell .acr-meta {
-        margin: 3px 0 0;
-        font-size: 11px;
-        color: rgba(248, 243, 231, 0.68);
-      }
-
-      #activity-checkin-reminder-shell .acr-actions {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-        gap: 4px;
-      }
-
-      #activity-checkin-reminder-shell .acr-button {
-        min-width: 34px;
-        border: 0;
-        border-radius: 999px;
-        padding: 5px 6px;
-        cursor: pointer;
-        font: inherit;
+        min-width: 54px;
+        height: 24px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 6px;
+        background: rgba(104, 200, 216, 0.22);
+        color: #1d2220;
         font-size: 11px;
         line-height: 1;
       }
 
+      #activity-checkin-reminder-shell .acr-actions {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+      }
+
+      #activity-checkin-reminder-shell .acr-button {
+        height: 30px;
+        min-width: 0;
+        border: 0;
+        border-radius: 6px;
+        padding: 0 4px;
+        cursor: pointer;
+        color: #1d2220;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1;
+      }
+
       #activity-checkin-reminder-shell .acr-button-primary {
-        background: linear-gradient(135deg, #ffd38b, #ff9b71);
-        color: #24180f;
+        background: #b8f06a;
+        color: #17230e;
+        font-weight: 800;
       }
 
       #activity-checkin-reminder-shell .acr-button-muted {
-        background: rgba(255, 255, 255, 0.1);
-        color: #f8f3e7;
+        background: #ece5d5;
       }
 
       #activity-checkin-reminder-shell .acr-button-danger {
-        background: rgba(255, 109, 109, 0.14);
-        color: #ffb0a4;
+        background: rgba(239, 113, 95, 0.2);
+        color: #8a2d21;
       }
 
       #activity-checkin-reminder-shell .acr-footer {
-        padding: 8px 12px;
-        border-top: 1px solid rgba(255, 226, 175, 0.1);
-        font-size: 11px;
-        color: rgba(248, 243, 231, 0.66);
+        padding: 9px 12px;
+        border-top: 1px solid rgba(36, 41, 39, 0.14);
+        color: #65706c;
+        font-size: 12px;
+        line-height: 1.3;
+        background: rgba(255, 250, 240, 0.68);
       }
 
       @keyframes acr-rise {
@@ -161,7 +204,10 @@ function ensureShell() {
     </style>
     <div class="acr-card">
       <div class="acr-header">
-        <h2 class="acr-title">待打卡提醒</h2>
+        <div class="acr-title-wrap">
+          <span class="acr-kicker">Check-in Desk</span>
+          <h2 class="acr-title">待打卡提醒</h2>
+        </div>
         <button class="acr-close" type="button" aria-label="关闭提醒">×</button>
       </div>
       <div class="acr-list"></div>
@@ -188,9 +234,10 @@ function renderPrompt(activities) {
     const item = document.createElement("section");
     item.className = "acr-item";
     item.innerHTML = `
-      <div>
+      <div class="acr-item-head">
+        <span class="acr-dot"></span>
         <h3 class="acr-item-title"></h3>
-        <p class="acr-meta"></p>
+        <span class="acr-meta"></span>
       </div>
       <div class="acr-actions">
         <button class="acr-button acr-button-primary" data-action="open">打开</button>
@@ -201,7 +248,7 @@ function renderPrompt(activities) {
     `;
 
     item.querySelector(".acr-item-title").textContent = activity.title;
-    item.querySelector(".acr-meta").textContent = `${activity.remindTime} 提醒`;
+    item.querySelector(".acr-meta").textContent = activity.remindTime;
     item.querySelector('[data-action="open"]').addEventListener("click", () => {
       sendRuntimeMessage("OPEN_ACTIVITY_URL", { id: activity.id });
     });
@@ -239,7 +286,7 @@ function refreshFooter() {
   }
 
   const count = cardList.children.length;
-  footer.textContent = count > 0 ? `待处理 ${count} 项` : "今天的提醒已处理完";
+  footer.textContent = count > 0 ? `还有 ${count} 个提醒待处理` : "今天的提醒已处理完";
 }
 
 function closePrompt() {

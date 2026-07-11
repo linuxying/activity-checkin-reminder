@@ -43,7 +43,7 @@ function bindEvents() {
 
   els.promptNow.addEventListener("click", async () => {
     await sendMessage("SHOW_IN_PAGE_PROMPT");
-    setStatus("已请求在当前页面显示测试提示。");
+    setStatus("已请求在当前页面显示测试提醒。");
   });
 
   els.exportBackup.addEventListener("click", async () => {
@@ -128,21 +128,25 @@ function renderActivityList() {
   els.activityList.innerHTML = "";
 
   if (state.activities.length === 0) {
-    els.activityList.innerHTML = `<p class="empty-state">还没有活动，先把当前活动页收进提醒列表。</p>`;
+    els.activityList.innerHTML = `<p class="empty-state">还没有活动，先把当前页面加入提醒。</p>`;
     return;
   }
 
   for (const activity of state.activities) {
     const fragment = els.cardTemplate.content.cloneNode(true);
-    const row = fragment.querySelector(".activity-row");
+    const card = fragment.querySelector(".activity-card");
     const rowTitle = fragment.querySelector(".row-title");
     const rowUrl = fragment.querySelector(".row-url");
+    const statePill = fragment.querySelector(".state-pill");
     const doneButton = fragment.querySelector(".card-done");
 
-    row.dataset.state = activity.todayState;
-    rowTitle.textContent = `${activity.title} · ${activity.remindTime} · ${buildStateBadge(activity.todayState)}`;
-    rowUrl.textContent = activity.url;
-    doneButton.textContent = activity.todayState === "done" ? "已打卡" : "打卡";
+    card.dataset.state = activity.todayState;
+    rowTitle.textContent = activity.title;
+    rowTitle.title = activity.title;
+    rowUrl.textContent = `${activity.remindTime} · ${buildRepeatSummary(activity.daysOfWeek)}`;
+    rowUrl.title = activity.url;
+    statePill.textContent = buildStateBadge(activity.todayState);
+    doneButton.textContent = activity.todayState === "done" ? "已签" : "打卡";
     doneButton.disabled = activity.todayState === "done";
 
     fragment.querySelector(".card-open").addEventListener("click", async () => {
