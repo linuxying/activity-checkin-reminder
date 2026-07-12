@@ -34,3 +34,7 @@ coverage/
 .playwright-cli/
 output/
 *-ai-submission/
+
+# Local learning materials
+Day3-Core-Interaction-Flow.md
+PRD.md
