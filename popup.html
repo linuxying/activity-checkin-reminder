@@ -10,8 +10,13 @@
     <main class="app-shell">
       <header class="topbar">
         <div class="brand-block">
-          <p class="eyebrow">Check-in Desk</p>
-          <h1>打卡提醒</h1>
+          <div class="brand-mark" aria-hidden="true">
+            <img src="icons/icon48.png" alt="">
+          </div>
+          <div class="brand-copy">
+            <p class="eyebrow">Check-in Desk</p>
+            <h1>打卡提醒</h1>
+          </div>
         </div>
         <div class="clock-block" aria-live="polite">
           <span id="todayDate">--</span>
@@ -56,8 +61,8 @@
             </label>
           </div>
 
-          <fieldset class="day-picker">
-            <legend>重复日期</legend>
+          <div class="day-picker" role="group" aria-label="重复日期">
+            <span class="day-label">重复日期</span>
             <label><input type="checkbox" value="1"><span>一</span></label>
             <label><input type="checkbox" value="2"><span>二</span></label>
             <label><input type="checkbox" value="3"><span>三</span></label>
@@ -65,7 +70,7 @@
             <label><input type="checkbox" value="5"><span>五</span></label>
             <label><input type="checkbox" value="6"><span>六</span></label>
             <label><input type="checkbox" value="0"><span>日</span></label>
-          </fieldset>
+          </div>
           <p class="field-hint">不选择日期时默认每天提醒。</p>
 
           <div class="action-row">

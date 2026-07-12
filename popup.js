@@ -146,7 +146,7 @@ function renderActivityList() {
     rowUrl.textContent = `${activity.remindTime} · ${buildRepeatSummary(activity.daysOfWeek)}`;
     rowUrl.title = activity.url;
     statePill.textContent = buildStateBadge(activity.todayState);
-    doneButton.textContent = activity.todayState === "done" ? "已签" : "打卡";
+    doneButton.textContent = activity.todayState === "done" ? "完成" : "打卡";
     doneButton.disabled = activity.todayState === "done";
 
     fragment.querySelector(".card-open").addEventListener("click", async () => {

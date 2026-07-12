@@ -29,3 +29,8 @@ coverage/
 # Packaged extensions
 *.crx
 *.zip
+
+# Local generated artifacts
+.playwright-cli/
+output/
+*-ai-submission/
